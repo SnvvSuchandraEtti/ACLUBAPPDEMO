@@ -33,10 +33,10 @@ class TeamPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Members'),
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back),
-          onPressed: () {},
-        ),
+        // leading: IconButton(
+        //   icon: Icon(Icons.arrow_back),
+        //   onPressed: () {},
+        // ),
         actions: [
           IconButton(
             icon: Icon(Icons.share),

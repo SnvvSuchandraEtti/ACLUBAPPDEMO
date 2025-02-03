@@ -1,4 +1,5 @@
 import 'package:aclub/views/club/events.dart';
+import 'package:aclub/views/club/org.dart';
 import 'package:aclub/views/events/event_screen.dart';
 import 'package:aclub/views/events/thb.dart';
 import 'package:aclub/views/auth/login.dart';
@@ -56,37 +57,63 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       backgroundColor: theme.colorScheme.surface,
       drawer: _buildDrawer(context),
       body: CustomScrollView(
-        slivers: [
-          _buildAppBar(theme),
-          SliverList(
-            delegate: SliverChildListDelegate([
-              _buildCarouselSection(size),
-              const SizedBox(height: 24),
-              _buildSectionHeader('Clubs', onSeeAll: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => MyEPage()),
-                );
-              }),
-              _buildCategoryRow(),
-              _buildSectionHeader('Happening events', onSeeAll: () {}),
-              _buildListeningSection(),
-              const SizedBox(height: 20),
-              _buildSectionHeader('Events Ongoing', onSeeAll: () {}),
-              _buildKnowledgeSection(),
-              const SizedBox(height: 18),
-              _buildSectionHeader('Past Events', onSeeAll: () {}),
-              _buildledgeSection(),
-              const SizedBox(height: 18),
-              _buildSectionHeader('Upcoming Events', onSeeAll: () {}),
-              _buildEventGrid(),
-              const SizedBox(height: 18),
-              _buildSectionHeader('Latest News', onSeeAll: () {}),
-              _buildNewsList(),
-              const SizedBox(height: 20),
-            ]),
-          ),
-        ],
+slivers: [
+  _buildAppBar(theme),
+  SliverList(
+    delegate: SliverChildListDelegate([
+      _buildCarouselSection(size),
+      const SizedBox(height: 24),
+      _buildSectionHeader('Clubs', onSeeAll: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => MyEPage()),
+        );
+      }),
+      _buildCategoryRow(),
+      _buildSectionHeader('Happening events', onSeeAll: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => TeamPage()),
+        );
+      }),
+      _buildListeningSection(),
+      const SizedBox(height: 20),
+      _buildSectionHeader('Events Ongoing', onSeeAll: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => TeamPage()),
+        );
+      }),
+      _buildKnowledgeSection(),
+      const SizedBox(height: 18),
+      _buildSectionHeader('Past Events', onSeeAll: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => TeamPage()),
+        );
+      }),
+      _buildledgeSection(),
+      const SizedBox(height: 18),
+      _buildSectionHeader('Upcoming Events', onSeeAll: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => TeamPage()),
+        );
+      }),
+      _buildEventGrid(),
+      const SizedBox(height: 18),
+      _buildSectionHeader('Latest News', onSeeAll: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => TeamPage()),
+        );
+      }),
+      _buildNewsList(),
+      const SizedBox(height: 20),
+    ]),
+  ),
+],
+        
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: _buildBottomAppBar(theme),
@@ -103,10 +130,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             accountEmail: const Text('your.email@example.com'),
             currentAccountPicture: const CircleAvatar(
               backgroundColor: Colors.white,
-              child: Text(
-                'Y',
-                style: TextStyle(fontSize: 40.0, color: Colors.blue),
-              ),
+              backgroundImage: AssetImage('assets/AT.png'), // Replace with your image path
+
             ),
             decoration: const BoxDecoration(
               color: Colors.blue,

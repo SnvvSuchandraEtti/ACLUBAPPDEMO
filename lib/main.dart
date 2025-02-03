@@ -1,4 +1,5 @@
 import 'package:aclub/views/auth/splash.dart';
+import 'package:aclub/views/home/myhome.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -22,7 +23,7 @@ class MyApp extends StatelessWidget {
           theme: ThemeData(
             primarySwatch: Colors.blue,
           ),
-              home:  SplashScreen(),
+              home:  HomeScreen(),
         );
       },
     );
